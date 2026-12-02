@@ -1,0 +1,50 @@
+{
+    "name": "DF_TITLE",
+    "properties": {
+        "type": "MappingDataFlow",
+        "typeProperties": {
+            "sources": [
+                {
+                    "dataset": {
+                        "referenceName": "DS_TitleMaster",
+                        "type": "DatasetReference"
+                    },
+                    "name": "sourcetitle"
+                }
+            ],
+            "sinks": [
+                {
+                    "dataset": {
+                        "referenceName": "DS_SQL_TITLE_MD",
+                        "type": "DatasetReference"
+                    },
+                    "name": "sinktitle"
+                }
+            ],
+            "transformations": [],
+            "scriptLines": [
+                "source(output(",
+                "          TitleCode as string,",
+                "          TitleDescription as string",
+                "     ),",
+                "     allowSchemaDrift: true,",
+                "     validateSchema: true,",
+                "     ignoreNoFilesFound: false) ~> sourcetitle",
+                "sourcetitle sink(allowSchemaDrift: true,",
+                "     validateSchema: false,",
+                "     input(",
+                "          TitleCode as string,",
+                "          TitleDescription as string",
+                "     ),",
+                "     deletable:false,",
+                "     insertable:true,",
+                "     updateable:false,",
+                "     upsertable:false,",
+                "     format: 'table',",
+                "     skipDuplicateMapInputs: true,",
+                "     skipDuplicateMapOutputs: true,",
+                "     errorHandlingOption: 'stopOnFirstError') ~> sinktitle"
+            ]
+        }
+    }
+}

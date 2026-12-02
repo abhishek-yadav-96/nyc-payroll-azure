@@ -1,0 +1,28 @@
+{
+    "name": "DS_SQL_TITLE_MD",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "LS_SQLDB",
+            "type": "LinkedServiceReference"
+        },
+        "folder": {
+            "name": "Azure SQL Database"
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [
+            {
+                "name": "TitleCode",
+                "type": "varchar"
+            },
+            {
+                "name": "TitleDescription",
+                "type": "varchar"
+            }
+        ],
+        "typeProperties": {
+            "schema": "dbo",
+            "table": "NYC_Payroll_TITLE_MD"
+        }
+    }
+}

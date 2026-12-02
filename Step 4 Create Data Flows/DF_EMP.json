@@ -1,0 +1,52 @@
+{
+    "name": "DF_EMP",
+    "properties": {
+        "type": "MappingDataFlow",
+        "typeProperties": {
+            "sources": [
+                {
+                    "dataset": {
+                        "referenceName": "DS_EmpMaster",
+                        "type": "DatasetReference"
+                    },
+                    "name": "sourceemp"
+                }
+            ],
+            "sinks": [
+                {
+                    "dataset": {
+                        "referenceName": "DS_SQL_EMP_MD",
+                        "type": "DatasetReference"
+                    },
+                    "name": "sinkemp"
+                }
+            ],
+            "transformations": [],
+            "scriptLines": [
+                "source(output(",
+                "          EmployeeID as string,",
+                "          LastName as string,",
+                "          FirstName as string",
+                "     ),",
+                "     allowSchemaDrift: true,",
+                "     validateSchema: true,",
+                "     ignoreNoFilesFound: false) ~> sourceemp",
+                "sourceemp sink(allowSchemaDrift: true,",
+                "     validateSchema: true,",
+                "     input(",
+                "          EmployeeID as string,",
+                "          LastName as string,",
+                "          FirstName as string",
+                "     ),",
+                "     deletable:false,",
+                "     insertable:true,",
+                "     updateable:false,",
+                "     upsertable:false,",
+                "     format: 'table',",
+                "     skipDuplicateMapInputs: true,",
+                "     skipDuplicateMapOutputs: true,",
+                "     errorHandlingOption: 'stopOnFirstError') ~> sinkemp"
+            ]
+        }
+    }
+}

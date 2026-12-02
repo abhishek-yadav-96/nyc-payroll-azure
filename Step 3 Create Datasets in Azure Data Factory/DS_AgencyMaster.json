@@ -1,0 +1,36 @@
+{
+    "name": "DS_AgencyMaster",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "LS_ADLS",
+            "type": "LinkedServiceReference"
+        },
+        "folder": {
+            "name": "Azure Data Lake Gen2"
+        },
+        "annotations": [],
+        "type": "DelimitedText",
+        "typeProperties": {
+            "location": {
+                "type": "AzureBlobFSLocation",
+                "fileName": "AgencyMaster.csv",
+                "folderPath": "dirpayrollfiles",
+                "fileSystem": "payrollfiles"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "quoteChar": "\""
+        },
+        "schema": [
+            {
+                "name": "AgencyID",
+                "type": "String"
+            },
+            {
+                "name": "AgencyName",
+                "type": "String"
+            }
+        ]
+    }
+}

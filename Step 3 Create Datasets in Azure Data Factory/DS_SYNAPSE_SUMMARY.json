@@ -1,0 +1,26 @@
+{
+    "name": "DS_SYNAPSE_SUMMARY",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "DS_SYNAPSE_SUMMARY",
+            "type": "LinkedServiceReference"
+        },
+        "folder": {
+            "name": "Synapse"
+        },
+        "annotations": [],
+        "type": "DelimitedText",
+        "typeProperties": {
+            "location": {
+                "type": "AzureBlobFSLocation",
+                "folderPath": "dirstaging",
+                "fileSystem": "payrollfiles"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "quoteChar": "\""
+        },
+        "schema": []
+    }
+}
